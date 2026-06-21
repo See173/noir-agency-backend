@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>静谧之心 | Serene Heart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.loli.net/css2?family=Sora:wght@400;600;700;800&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.loli.net/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-tint": "#ffb1c5",
+                "on-secondary": "#2f3131",
+                "surface-container": "#1f1f23",
+                "surface-container-high": "#2a2a2e",
+                "surface-bright": "#39393d",
+                "on-tertiary-fixed-variant": "#005313",
+                "primary": "#ffb1c5",
+                "on-surface": "#e4e1e7",
+                "tertiary-container": "#27a63a",
+                "on-secondary-fixed-variant": "#454747",
+                "primary-fixed": "#ffd9e1",
+                "outline": "#a8898f",
+                "on-primary-fixed-variant": "#8f0044",
+                "surface-container-lowest": "#0e0e11",
+                "surface-dim": "#131317",
+                "tertiary-fixed-dim": "#66df6b",
+                "on-surface-variant": "#e0bec5",
+                "surface-container-low": "#1b1b1f",
+                "secondary-container": "#454747",
+                "inverse-on-surface": "#303034",
+                "on-background": "#e4e1e7",
+                "primary-fixed-dim": "#ffb1c5",
+                "on-secondary-container": "#b4b5b5",
+                "surface": "#131317",
+                "secondary-fixed-dim": "#c6c6c7",
+                "error-container": "#93000a",
+                "secondary": "#c6c6c7",
+                "on-primary-container": "#590028",
+                "tertiary": "#66df6b",
+                "inverse-primary": "#b90a5b",
+                "outline-variant": "#594046",
+                "on-error-container": "#ffdad6",
+                "primary-container": "#fe4c8e",
+                "tertiary-fixed": "#83fc84",
+                "on-tertiary": "#00390b",
+                "inverse-surface": "#e4e1e7",
+                "error": "#ffb4ab",
+                "background": "#131317",
+                "secondary-fixed": "#e2e2e2",
+                "on-tertiary-fixed": "#002204",
+                "surface-container-highest": "#343438",
+                "on-error": "#690005",
+                "surface-variant": "#343438",
+                "on-secondary-fixed": "#1a1c1c",
+                "on-tertiary-container": "#003208",
+                "on-primary-fixed": "#3f001a",
+                "on-primary": "#65002f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-mobile": "20px",
+                "margin-desktop": "64px",
+                "base": "8px",
+                "gutter": "24px",
+                "container-max": "1280px"
+            },
+            "fontFamily": {
+                "body-lg": ["Hanken Grotesk"],
+                "label-md": ["Hanken Grotesk"],
+                "headline-lg-mobile": ["Sora"],
+                "headline-md": ["Sora"],
+                "headline-lg": ["Sora"],
+                "body-md": ["Hanken Grotesk"],
+                "display-lg": ["Sora"]
+            },
+            "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1.05); }
+            50% { transform: translateY(-20px) scale(1.02); }
+        }
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(1.1) translateY(20px); filter: blur(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-reveal { animation: reveal 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        .animate-slide-in { opacity: 0; animation: slideIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .button-glow:hover {
+            box-shadow: 0 0 30px rgba(255, 177, 197, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary selection:text-on-primary-container">
+<!-- 导航栏 (与主页面一致) -->
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-surface/5 h-20">
+  <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-full max-w-container-max mx-auto">
+    <a href="index.html" class="font-headline-md text-headline-md font-black tracking-tighter text-on-surface uppercase cursor-pointer active:scale-95 transition-transform duration-200">
+      Serene Heart
+    </a>
+    <div class="hidden md:flex items-center gap-10">
+      <a href="工作室.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">产品</a>
+      <a href="新闻.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">香调</a>
+      <a href="关于.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">故事</a>
+      <a href="档案.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">购买</a>
+      <a href="shop.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">商店</a>
+    </div>
+    <div class="flex items-center gap-base">
+      <a href="index.html#admin-login" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">管理员登录</a>
+    </div>
+  </div>
+</nav>
+<main class="pt-32 pb-32">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Hero Section Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Product Image Area -->
+<div class="lg:col-span-7 flex justify-center items-center relative min-h-[500px] lg:min-h-[700px] animate-reveal" id="product-image-area">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10"></div>
+<img alt="静谧之心香水" class="w-full h-auto object-contain animate-float max-w-2xl drop-shadow-[0_0_80px_rgba(255,76,142,0.15)]" id="product-image" src="uploads/1351e013e7.png"/>
+</div>
+<!-- Product Info Panel -->
+<div class="lg:col-span-5 flex flex-col gap-gutter animate-slide-in" style="animation-delay: 0.4s;">
+<div class="glass-panel p-10 rounded-xl space-y-8">
+<div>
+<span class="text-primary font-label-md text-label-md tracking-widest uppercase block mb-4" id="product-category">经典香水系列 / 001</span>
+<h1 class="font-display-lg text-headline-lg lg:text-display-lg text-on-surface leading-none mb-4" id="product-name">静谧之心</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md" id="product-description">
+                                玫瑰与白麝香的优雅融合，在喧嚣中寻得内心的宁静。
+                            </p>
+</div>
+<div class="flex items-end gap-base">
+<span class="font-display-lg text-headline-lg text-on-surface" id="product-price">¥599</span>
+<span class="text-on-surface-variant font-label-md text-label-md pb-2 uppercase tracking-tighter">50ml / 100ml</span>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary-container h-14 font-label-md text-label-md font-bold rounded-none uppercase tracking-widest transition-all duration-300 button-glow active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+                                加入购物车
+                            </button>
+<button class="w-full border border-white/20 hover:border-white/40 h-14 font-label-md text-label-md font-medium rounded-none uppercase tracking-widest transition-all duration-300 active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">share</span>
+                                分享这款香水
+                            </button>
+</div>
+</div>
+<!-- Micro Details -->
+<div class="grid grid-cols-2 gap-base" id="product-details">
+<div class="glass-panel p-6 flex flex-col gap-1">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase opacity-60">香调</span>
+<span class="text-tertiary font-bold font-body-md flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+                                花香调
+                            </span>
+</div>
+<div class="glass-panel p-6 flex flex-col gap-1">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase opacity-60">容量</span>
+<span class="text-on-surface font-bold font-body-md">50ml</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Lower Section: Story & Specs -->
+<div class="mt-40 grid grid-cols-1 lg:grid-cols-3 gap-16 border-t border-white/5 pt-20" id="product-specs">
+<div class="animate-slide-in" style="animation-delay: 0.8s;">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+                        品牌故事
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="product-story">
+                        静谧之心诞生于巴黎蒙马特的调香工作室，由Sophie Laurent精心调配。从普罗旺斯的玫瑰园到印度的檀香林，我们走遍全球寻找最优质的原料，只为带来最纯粹的香氛体验。
+                    </p>
+</div>
+<div class="animate-slide-in" style="animation-delay: 1s;">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">bento</span>
+                        香调构成
+                    </h3>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li class="flex justify-between border-b border-white/5 pb-2">
+<span>前调</span>
+<span class="text-on-surface font-semibold">玫瑰、牡丹</span>
+</li>
+<li class="flex justify-between border-b border-white/5 pb-2">
+<span>中调</span>
+<span class="text-on-surface font-semibold">茉莉、白麝香</span>
+</li>
+<li class="flex justify-between border-b border-white/5 pb-2">
+<span>后调</span>
+<span class="text-on-surface font-semibold">檀香、琥珀</span>
+</li>
+<li class="flex justify-between border-b border-white/5 pb-2">
+<span>持香时间</span>
+<span class="text-on-surface font-semibold">8-12小时</span>
+</li>
+</ul>
+</div>
+<div class="animate-slide-in" style="animation-delay: 1.2s;">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+                        调香师寄语
+                    </h3>
+<div class="glass-panel p-6 space-y-4">
+<p class="text-body-md text-on-surface-variant italic">
+                            "这款香水是我对宁静与优雅的诠释，希望每一位使用者都能在喧嚣中找到属于自己的片刻安宁。"
+                        </p>
+<div class="flex items-center gap-4">
+<img alt="调香师头像" class="w-10 h-10 rounded-full bg-surface-container-high" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Sophie Laurent</p>
+<p class="text-[12px] uppercase tracking-widest text-primary">首席调香师</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- More from Archive Grid -->
+<section class="mt-40" id="related-products">
+<div class="flex justify-between items-end mb-12">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg leading-tight">继续探索<br/>香氛系列</h2>
+<a class="text-primary font-label-md text-label-md uppercase tracking-widest flex items-center gap-2 hover:translate-x-2 transition-transform" href="/shop.html">
+                        浏览完整商店
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter" id="related-products-grid">
+<!-- Related Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container mb-6 overflow-hidden relative">
+<img alt="紫色灰烬香水" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="uploads/b44d.png"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-surface text-on-surface px-6 py-2 font-label-md text-label-md uppercase tracking-widest">查看详情</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-tighter mb-1">花香调</p>
+<h4 class="font-headline-md text-headline-md">紫色灰烬</h4>
+</div>
+<!-- Related Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container mb-6 overflow-hidden relative">
+<img alt="静谧之心香水" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="uploads/1351e013e7.png"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-surface text-on-surface px-6 py-2 font-label-md text-label-md uppercase tracking-widest">查看详情</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-tighter mb-1">经典系列</p>
+<h4 class="font-headline-md text-headline-md">静谧之心</h4>
+</div>
+<!-- Related Item 3 -->
+<div class="group cursor-pointer lg:block hidden">
+<div class="aspect-square bg-surface-container mb-6 overflow-hidden relative">
+<img alt="沉默的叛逆香水" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="uploads/im.jpg"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-surface text-on-surface px-6 py-2 font-label-md text-label-md uppercase tracking-widest">查看详情</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-tighter mb-1">东方调</p>
+<h4 class="font-headline-md text-headline-md">沉默的叛逆</h4>
+</div>
+<!-- Related Item 4 -->
+<div class="group cursor-pointer lg:block hidden">
+<div class="aspect-square bg-surface-container mb-6 overflow-hidden relative">
+<img alt="香水展示" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?q=80&w=1000&auto=format&fit=crop"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-surface text-on-surface px-6 py-2 font-label-md text-label-md uppercase tracking-widest">查看详情</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-tighter mb-1">木质调</p>
+<h4 class="font-headline-md text-headline-md">森林之息</h4>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 bg-surface border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-gutter max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">Serene Heart</div>
+<div class="flex gap-8">
+<a class="text-on-secondary-container font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#">隐私</a>
+<a class="text-on-secondary-container font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#">条款</a>
+<a class="text-on-secondary-container font-label-md text-label-md hover:text-primary transition-colors duration-300" href="#">联系</a>
+</div>
+<p class="font-body-md text-body-md opacity-50 text-center md:text-right">
+                © 2026 Serene Heart企业。保留所有权利。
+            </p>
+</div>
+</footer>
+<script>
+        // Load product data from API
+        async function loadProduct() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id') || '1';
+            
+            try {
+                const res = await fetch(`/api/products/${productId}`);
+                const data = await res.json();
+                
+                if (data.success && data.data) {
+                    updateProductDisplay(data.data);
+                }
+            } catch (error) {
+                console.error('加载商品失败:', error);
+            }
+        }
+        
+        function updateProductDisplay(product) {
+            document.getElementById('product-name').textContent = product.name || '静谧之心';
+            document.getElementById('product-description').textContent = product.description || '玫瑰与白麝香的优雅融合，在喧嚣中寻得内心的宁静。';
+            document.getElementById('product-price').textContent = product.price ? `¥${product.price}` : '¥599';
+            document.getElementById('product-category').textContent = product.category ? `${product.category} / 001` : '经典香水系列 / 001';
+            
+            if (product.image) {
+                document.getElementById('product-image').src = product.image;
+                document.getElementById('product-image').alt = product.name || '商品';
+            }
+            
+            // 更新品牌故事
+            document.getElementById('product-story').textContent = product.story || '静谧之心诞生于巴黎蒙马特的调香工作室，由Sophie Laurent精心调配。从普罗旺斯的玫瑰园到印度的檀香林，我们走遍全球寻找最优质的原料，只为带来最纯粹的香氛体验。';
+            
+            // 更新香调构成
+            const specsList = document.querySelector('#product-specs .grid ul');
+            if (specsList) {
+                specsList.innerHTML = `
+                    ${product.topNote ? `<li class="flex justify-between border-b border-white/5 pb-2"><span>前调</span><span class="text-on-surface font-semibold">${product.topNote}</span></li>` : '<li class="flex justify-between border-b border-white/5 pb-2"><span>前调</span><span class="text-on-surface font-semibold">玫瑰、牡丹</span></li>'}
+                    ${product.middleNote ? `<li class="flex justify-between border-b border-white/5 pb-2"><span>中调</span><span class="text-on-surface font-semibold">${product.middleNote}</span></li>` : '<li class="flex justify-between border-b border-white/5 pb-2"><span>中调</span><span class="text-on-surface font-semibold">茉莉、白麝香</span></li>'}
+                    ${product.baseNote ? `<li class="flex justify-between border-b border-white/5 pb-2"><span>后调</span><span class="text-on-surface font-semibold">${product.baseNote}</span></li>` : '<li class="flex justify-between border-b border-white/5 pb-2"><span>后调</span><span class="text-on-surface font-semibold">檀香、琥珀</span></li>'}
+                    ${product.longevity ? `<li class="flex justify-between border-b border-white/5 pb-2"><span>持香时间</span><span class="text-on-surface font-semibold">${product.longevity}</span></li>` : '<li class="flex justify-between border-b border-white/5 pb-2"><span>持香时间</span><span class="text-on-surface font-semibold">8-12小时</span></li>'}
+                `;
+            }
+            
+            // 更新调香师寄语
+            const benefitsText = document.querySelector('#product-specs .glass-panel p');
+            if (benefitsText && product.message) {
+                benefitsText.textContent = `"${product.message}"`;
+            }
+            
+            document.title = `${product.name || '静谧之心'} | Serene Heart`;
+        }
+
+        // Simple micro-interaction for the add to collection button pulse
+        const addToCollectionBtn = document.querySelector('.button-glow');
+        if(addToCollectionBtn) {
+            addToCollectionBtn.addEventListener('mousedown', () => {
+                addToCollectionBtn.style.transform = 'scale(0.95)';
+            });
+            addToCollectionBtn.addEventListener('mouseup', () => {
+                addToCollectionBtn.style.transform = 'scale(1)';
+            });
+        }
+
+        // Scroll reveal logic for the info sections
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Apply observer to any elements that should reveal on scroll
+        document.querySelectorAll('.mt-40 .group').forEach(el => observer.observe(el));
+
+        // Initialize product loading
+        loadProduct();
+    </script>
+</body></html>

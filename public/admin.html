@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - Serene Heart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.js"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    
+    <!-- 登录界面 -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center">
+        <div class="bg-gray-800 p-8 rounded-lg shadow-2xl w-full max-w-md">
+            <h1 class="text-3xl font-bold text-center mb-8 text-pink-400">管理员登录</h1>
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">用户名</label>
+                    <input type="text" id="username" required 
+                        class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+                        placeholder="admin">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">密码</label>
+                    <input type="password" id="password" required 
+                        class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none"
+                        placeholder="••••••">
+                </div>
+                <button type="submit" 
+                    class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 rounded-lg transition">
+                    登录
+                </button>
+            </form>
+            <p id="login-error" class="text-red-500 text-center mt-4 hidden"></p>
+        </div>
+    </div>
+
+    <!-- 管理后台主界面 -->
+    <div id="admin-screen" class="hidden">
+        <!-- 顶部导航 -->
+        <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-pink-400">📦 内容管理系统</h1>
+                <button id="logout-btn" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition">
+                    退出登录
+                </button>
+            </div>
+        </nav>
+
+        <!-- 标签页 -->
+        <div class="bg-gray-800 border-b border-gray-700">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex space-x-8 overflow-x-auto">
+                    <button data-tab="products" 
+                        class="tab-btn px-6 py-4 text-pink-400 border-b-2 border-pink-400 font-medium whitespace-nowrap">
+                        🛍️ 商品管理
+                    </button>
+                    <button data-tab="news" 
+                        class="tab-btn px-6 py-4 text-gray-400 hover:text-pink-400 transition whitespace-nowrap">
+                        📰 最新动态
+                    </button>
+                    <button data-tab="events" 
+                        class="tab-btn px-6 py-4 text-gray-400 hover:text-pink-400 transition whitespace-nowrap">
+                        🎉 活动管理
+                    </button>
+                    <button data-tab="portfolio" 
+                        class="tab-btn px-6 py-4 text-gray-400 hover:text-pink-400 transition whitespace-nowrap">
+                        📂 项目档案
+                    </button>
+                    <button data-tab="team" 
+                        class="tab-btn px-6 py-4 text-gray-400 hover:text-pink-400 transition whitespace-nowrap">
+                        👥 团队成员
+                    </button>
+                    <button data-tab="process" 
+                        class="tab-btn px-6 py-4 text-gray-400 hover:text-pink-400 transition whitespace-nowrap">
+                        🔄 工作流程
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <!-- 商品管理 -->
+            <div id="products-panel" class="tab-panel">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">商品列表</h2>
+                    <button onclick="showAddForm('product')" 
+                        class="bg-pink-600 hover:bg-pink-700 px-6 py-3 rounded-lg transition">
+                        + 添加商品
+                    </button>
+                </div>
+                <div id="products-list" class="space-y-4"></div>
+            </div>
+
+            <!-- 最新动态 -->
+            <div id="news-panel" class="tab-panel hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">最新动态</h2>
+                    <button onclick="showAddForm('news')" 
+                        class="bg-pink-600 hover:bg-pink-700 px-6 py-3 rounded-lg transition">
+                        + 添加动态
+                    </button>
+                </div>
+                <div id="news-list" class="space-y-4"></div>
+            </div>
+
+            <!-- 活动管理 -->
+            <div id="events-panel" class="tab-panel hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">活动管理</h2>
+                    <button onclick="showAddForm('event')" 
+                        class="bg-pink-600 hover:bg-pink-700 px-6 py-3 rounded-lg transition">
+                        + 添加活动
+                    </button>
+                </div>
+                <div id="events-list" class="space-y-4"></div>
+            </div>
+
+            <!-- 项目档案 -->
+            <div id="portfolio-panel" class="tab-panel hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">项目档案</h2>
+                    <button onclick="showAddForm('portfolio')" 
+                        class="bg-pink-600 hover:bg-pink-700 px-6 py-3 rounded-lg transition">
+                        + 添加项目
+                    </button>
+                </div>
+                <div id="portfolio-list" class="space-y-4"></div>
+            </div>
+
+            <!-- 团队成员 -->
+            <div id="team-panel" class="tab-panel hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">团队成员</h2>
+                    <button onclick="showAddForm('team')" 
+                        class="bg-pink-600 hover:bg-pink-700 px-6 py-3 rounded-lg transition">
+                        + 添加成员
+                    </button>
+                </div>
+                <div id="team-list" class="space-y-4"></div>
+            </div>
+
+            <!-- 工作流程 -->
+            <div id="process-panel" class="tab-panel hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">工作流程</h2>
+                    <button onclick="showAddForm('process')" 
+                        class="bg-pink-600 hover:bg-pink-700 px-6 py-3 rounded-lg transition">
+                        + 添加步骤
+                    </button>
+                </div>
+                <div id="process-list" class="space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加/编辑表单模态框 -->
+    <div id="form-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-gray-800 rounded-lg p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <h3 id="modal-title" class="text-2xl font-bold mb-6"></h3>
+            <form id="item-form" class="space-y-4"></form>
+            <div class="flex space-x-4 mt-6">
+                <button type="submit" form="item-form"
+                    class="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 rounded-lg transition">
+                    保存
+                </button>
+                <button type="button" onclick="closeModal()"
+                    class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 rounded-lg transition">
+                    取消
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图片裁剪模态框 -->
+    <div id="crop-modal" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center z-50 p-4">
+        <div class="bg-gray-800 rounded-lg p-6 max-w-4xl w-full">
+            <h3 class="text-xl font-bold mb-4">裁剪图片</h3>
+            <div class="bg-black rounded-lg overflow-hidden mb-4" style="max-height: 60vh;">
+                <img id="crop-image" class="max-w-full max-h-[50vh] mx-auto" alt="裁剪图片">
+            </div>
+            <div class="flex items-center space-x-4 mb-4">
+                <button onclick="rotateCrop(-90)" class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded transition">↺ 左旋</button>
+                <button onclick="rotateCrop(90)" class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded transition">↻ 右旋</button>
+                <button onclick="zoomCrop(0.1)" class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded transition">+ 放大</button>
+                <button onclick="zoomCrop(-0.1)" class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded transition">- 缩小</button>
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="confirmCrop()" class="flex-1 bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 rounded-lg transition">
+                    ✓ 确认裁剪
+                </button>
+                <button onclick="closeCropModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 rounded-lg transition">
+                    取消
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let token = localStorage.getItem('adminToken');
+        let currentEditType = null;
+        let currentEditId = null;
+        let cropper = null;
+        let currentImageInput = null;
+        let currentAspectRatio = 1;
+
+        // 检查登录状态
+        if (token) {
+            showAdminScreen();
+        }
+
+        // 登录
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    token = data.token;
+                    localStorage.setItem('adminToken', token);
+                    showAdminScreen();
+                } else {
+                    document.getElementById('login-error').textContent = data.message;
+                    document.getElementById('login-error').classList.remove('hidden');
+                }
+            } catch (error) {
+                document.getElementById('login-error').textContent = '登录失败，请重试';
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        });
+
+        // 显示管理界面
+        function showAdminScreen() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('admin-screen').classList.remove('hidden');
+            loadAllData();
+        }
+
+        // 退出登录
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            token = null;
+            localStorage.removeItem('adminToken');
+            location.reload();
+        });
+
+        // 标签页切换
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('text-pink-400', 'border-b-2', 'border-pink-400');
+                    b.classList.add('text-gray-400');
+                });
+                btn.classList.add('text-pink-400', 'border-b-2', 'border-pink-400');
+                btn.classList.remove('text-gray-400');
+
+                document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+                document.getElementById(`${tab}-panel`).classList.remove('hidden');
+            });
+        });
+
+        // 加载所有数据
+        async function loadAllData() {
+            await loadProducts();
+            await loadNews();
+            await loadEvents();
+            await loadPortfolio();
+            await loadTeam();
+            await loadProcess();
+        }
+
+        // 加载商品
+        async function loadProducts() {
+            const res = await fetch('/api/products');
+            const data = await res.json();
+            const container = document.getElementById('products-list');
+            
+            if (data.data.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">暂无商品，点击上方按钮添加</p>';
+                return;
+            }
+
+            container.innerHTML = data.data.map(p => `
+                <div class="bg-gray-800 rounded-lg p-6 flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        ${p.image ? `<img src="${p.image}" class="w-16 h-16 rounded object-cover">` : '<div class="w-16 h-16 bg-gray-700 rounded flex items-center justify-center text-gray-400 text-xs">无图片</div>'}
+                        <div>
+                            <h3 class="font-bold text-lg">${p.name}</h3>
+                            <p class="text-gray-400">¥${p.price} | ${p.category}</p>
+                            <p class="text-sm text-gray-500">库存: ${p.stock}</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="editItem('product', '${p.id}')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded transition">编辑</button>
+                        <button onclick="deleteItem('product', '${p.id}')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition">删除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 加载动态
+        async function loadNews() {
+            const res = await fetch('/api/news');
+            const data = await res.json();
+            const container = document.getElementById('news-list');
+            
+            if (data.data.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">暂无动态，点击上方按钮添加</p>';
+                return;
+            }
+
+            container.innerHTML = data.data.map(n => `
+                <div class="bg-gray-800 rounded-lg p-6">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <span class="bg-pink-600 text-xs px-2 py-1 rounded">${n.category || 'General'}</span>
+                                <span class="text-gray-500 text-sm">${new Date(n.createdAt).toLocaleDateString()}</span>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">${n.title}</h3>
+                            <p class="text-gray-400 line-clamp-2">${n.content}</p>
+                        </div>
+                        <div class="flex space-x-2 ml-4">
+                            <button onclick="editItem('news', '${n.id}')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded transition">编辑</button>
+                            <button onclick="deleteItem('news', '${n.id}')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition">删除</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 加载活动
+        async function loadEvents() {
+            const res = await fetch('/api/events');
+            const data = await res.json();
+            const container = document.getElementById('events-list');
+            
+            if (data.data.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">暂无活动，点击上方按钮添加</p>';
+                return;
+            }
+
+            container.innerHTML = data.data.map(e => `
+                <div class="bg-gray-800 rounded-lg p-6">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <span class="bg-green-600 text-xs px-2 py-1 rounded">${e.status}</span>
+                                <span class="text-gray-400">📅 ${e.date}</span>
+                                ${e.location ? `<span class="text-gray-400">📍 ${e.location}</span>` : ''}
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">${e.title}</h3>
+                            <p class="text-gray-400 line-clamp-2">${e.description}</p>
+                        </div>
+                        <div class="flex space-x-2 ml-4">
+                            <button onclick="editItem('event', '${e.id}')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded transition">编辑</button>
+                            <button onclick="deleteItem('event', '${e.id}')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition">删除</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 加载项目档案
+        async function loadPortfolio() {
+            const res = await fetch('/api/portfolio');
+            const data = await res.json();
+            const container = document.getElementById('portfolio-list');
+            
+            if (data.data.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">暂无项目，点击上方按钮添加</p>';
+                return;
+            }
+
+            container.innerHTML = data.data.map(p => `
+                <div class="bg-gray-800 rounded-lg p-6">
+                    <div class="flex justify-between items-start">
+                        <div class="flex items-center space-x-4">
+                            ${p.image ? `<img src="${p.image}" class="w-20 h-20 rounded object-cover">` : '<div class="w-20 h-20 bg-gray-700 rounded flex items-center justify-center text-gray-400 text-sm">无图片</div>'}
+                            <div>
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <span class="bg-purple-600 text-xs px-2 py-1 rounded">${p.year || '未设置'}</span>
+                                    <span class="bg-blue-600 text-xs px-2 py-1 rounded">${p.category || 'General'}</span>
+                                    <span class="text-gray-500 text-sm">排序: ${p.sort_order || 0}</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">${p.title}</h3>
+                                <p class="text-gray-400 line-clamp-2">${p.description}</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 ml-4">
+                            <button onclick="editItem('portfolio', '${p.id}')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded transition">编辑</button>
+                            <button onclick="deleteItem('portfolio', '${p.id}')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition">删除</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 加载团队成员
+        async function loadTeam() {
+            const res = await fetch('/api/team');
+            const data = await res.json();
+            const container = document.getElementById('team-list');
+            
+            if (data.data.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">暂无成员，点击上方按钮添加</p>';
+                return;
+            }
+
+            container.innerHTML = data.data.map(t => `
+                <div class="bg-gray-800 rounded-lg p-6 flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        ${t.image ? `<img src="${t.image}" class="w-20 h-20 rounded-full object-cover">` : '<div class="w-20 h-20 bg-gray-700 rounded-full flex items-center justify-center text-gray-400 text-xs">无图片</div>'}
+                        <div>
+                            <div class="flex items-center space-x-3 mb-1">
+                                <h3 class="font-bold text-lg">${t.name}</h3>
+                                <span class="text-gray-500 text-sm">排序: ${t.sort_order || 0}</span>
+                            </div>
+                            <p class="text-pink-400 font-medium">${t.title}</p>
+                            <p class="text-gray-400 text-sm">${t.description}</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="editItem('team', '${t.id}')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded transition">编辑</button>
+                        <button onclick="deleteItem('team', '${t.id}')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition">删除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 加载工作流程
+        async function loadProcess() {
+            const res = await fetch('/api/process');
+            const data = await res.json();
+            const container = document.getElementById('process-list');
+            
+            if (data.data.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">暂无流程，点击上方按钮添加</p>';
+                return;
+            }
+
+            container.innerHTML = data.data.map(p => `
+                <div class="bg-gray-800 rounded-lg p-6">
+                    <div class="flex justify-between items-start">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">
+                                ${p.step}
+                            </div>
+                            <div>
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <h3 class="font-bold text-lg">${p.title}</h3>
+                                    <span class="text-pink-400 text-sm">${p.subtitle}</span>
+                                </div>
+                                <p class="text-gray-400 line-clamp-2">${p.description}</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 ml-4">
+                            <button onclick="editItem('process', '${p.id}')" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded transition">编辑</button>
+                            <button onclick="deleteItem('process', '${p.id}')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition">删除</button>
+                        </div>
+                    </div>
+                    ${p.image ? `<img src="${p.image}" class="mt-4 w-full h-32 object-cover rounded">` : ''}
+                </div>
+            `).join('');
+        }
+
+        // 显示添加表单
+        function showAddForm(type) {
+            currentEditType = type;
+            currentEditId = null;
+            document.getElementById('modal-title').textContent = `添加${getTypeName(type)}`;
+            
+            const form = document.getElementById('item-form');
+            form.innerHTML = getFormFields(type);
+            
+            document.getElementById('form-modal').classList.remove('hidden');
+            document.getElementById('form-modal').classList.add('flex');
+        }
+
+        // 编辑项目
+        async function editItem(type, id) {
+            currentEditType = type;
+            currentEditId = id;
+            
+            const endpoints = { 
+                product: '/api/products', 
+                news: '/api/news', 
+                event: '/api/events',
+                portfolio: '/api/portfolio',
+                team: '/api/team',
+                process: '/api/process'
+            };
+            const res = await fetch(`${endpoints[type]}/${id}`);
+            const data = await res.json();
+            
+            document.getElementById('modal-title').textContent = `编辑${getTypeName(type)}`;
+            
+            const form = document.getElementById('item-form');
+            form.innerHTML = getFormFields(type, data.data);
+            
+            document.getElementById('form-modal').classList.remove('hidden');
+            document.getElementById('form-modal').classList.add('flex');
+        }
+
+        // 获取类型名称
+        function getTypeName(type) {
+            const names = { 
+                product: '商品', 
+                news: '动态', 
+                event: '活动',
+                portfolio: '项目',
+                team: '成员',
+                process: '流程'
+            };
+            return names[type];
+        }
+
+        // 获取表单字段
+        function getFormFields(type, data = {}) {
+            // 设置不同类型的裁剪比例
+            const aspectRatios = {
+                product: 1,      // 正方形
+                news: 16/9,      // 16:9
+                event: 16/9,     // 16:9
+                portfolio: 4/5,  // 4:5
+                team: 3/4,       // 3:4
+                process: 4/3     // 4:3
+            };
+            currentAspectRatio = aspectRatios[type] || 1;
+
+            // 图片上传字段模板
+            const imageField = `
+                <div>
+                    <label class="block text-sm font-medium mb-2">图片</label>
+                    <div class="border-2 border-dashed border-gray-600 rounded-lg p-4 text-center hover:border-pink-500 transition cursor-pointer" onclick="document.getElementById('image-input-${type}').click()">
+                        <input type="file" id="image-input-${type}" accept="image/*" class="hidden" onchange="handleImageSelect(event, '${type}')">
+                        <div id="image-preview-${type}" class="${data.image ? '' : 'hidden'}">
+                            ${data.image ? `<img src="${data.image}" alt="预览" class="max-h-40 mx-auto rounded mb-2">` : ''}
+                            <p class="text-sm text-gray-400">点击更换图片</p>
+                        </div>
+                        <div id="image-placeholder-${type}" class="${data.image ? 'hidden' : ''}">
+                            <span class="material-symbols-outlined text-4xl text-gray-500">add_photo_alternate</span>
+                            <p class="text-sm text-gray-400 mt-2">点击上传图片</p>
+                        </div>
+                    </div>
+                    <input type="hidden" name="image" id="image-url-${type}" value="${data.image || ''}">
+                </div>
+            `;
+
+            if (type === 'product') {
+                return `
+                    <div>
+                        <label class="block text-sm font-medium mb-2">商品名称 *</label>
+                        <input type="text" name="name" value="${data.name || ''}" required 
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">价格 *</label>
+                        <input type="number" name="price" value="${data.price || ''}" required step="0.01"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">分类</label>
+                        <input type="text" name="category" value="${data.category || ''}"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">库存</label>
+                        <input type="number" name="stock" value="${data.stock || 0}"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    ${imageField}
+                    <div>
+                        <label class="block text-sm font-medium mb-2">简短描述</label>
+                        <textarea name="description" rows="2"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">${data.description || ''}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">故事</label>
+                        <textarea name="story" rows="4"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">${data.story || ''}</textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">材质</label>
+                            <input type="text" name="material" value="${data.material || ''}"
+                                class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">照明</label>
+                            <input type="text" name="illumination" value="${data.illumination || ''}"
+                                class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">重量</label>
+                            <input type="text" name="weight" value="${data.weight || ''}"
+                                class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">认证</label>
+                            <input type="text" name="certification" value="${data.certification || ''}"
+                                class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">艺术品权益</label>
+                        <textarea name="benefits" rows="3"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">${data.benefits || ''}</textarea>
+                    </div>
+                `;
+            } else if (type === 'news') {
+                return `
+                    <div>
+                        <label class="block text-sm font-medium mb-2">标题 *</label>
+                        <input type="text" name="title" value="${data.title || ''}" required
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">分类</label>
+                        <input type="text" name="category" value="${data.category || ''}"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    ${imageField}
+                    <div>
+                        <label class="block text-sm font-medium mb-2">内容 *</label>
+                        <textarea name="content" rows="5" required
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">${data.content || ''}</textarea>
+                    </div>
+                `;
+            } else if (type === 'event') {
+                return `
+                    <div>
+                        <label class="block text-sm font-medium mb-2">活动名称 *</label>
+                        <input type="text" name="title" value="${data.title || ''}" required
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">开始日期 *</label>
+                            <input type="date" name="date" value="${data.date || ''}" required
+                                class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">结束日期</label>
+                            <input type="date" name="endDate" value="${data.endDate || ''}"
+                                class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">地点</label>
+                        <input type="text" name="location" value="${data.location || ''}"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">状态</label>
+                        <select name="status" class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                            <option value="upcoming" ${data.status === 'upcoming' ? 'selected' : ''}>即将开始</option>
+                            <option value="ongoing" ${data.status === 'ongoing' ? 'selected' : ''}>进行中</option>
+                            <option value="ended" ${data.status === 'ended' ? 'selected' : ''}>已结束</option>
+                        </select>
+                    </div>
+                    ${imageField}
+                    <div>
+                        <label class="block text-sm font-medium mb-2">描述</label>
+                        <textarea name="description" rows="3"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">${data.description || ''}</textarea>
+                    </div>
+                `;
+            } else if (type === 'portfolio') {
+                return `
+                    <div>
+                        <label class="block text-sm font-medium mb-2">项目名称 *</label>
+                        <input type="text" name="title" value="${data.title || ''}" required
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">年份</label>
+                            <input type="number" name="year" value="${data.year || ''}"
+                                class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">分类</label>
+                            <input type="text" name="category" value="${data.category || ''}"
+                                class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">排序</label>
+                        <input type="number" name="sort_order" value="${data.sort_order || 0}"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    ${imageField}
+                    <div>
+                        <label class="block text-sm font-medium mb-2">描述</label>
+                        <textarea name="description" rows="4"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">${data.description || ''}</textarea>
+                    </div>
+                `;
+            } else if (type === 'team') {
+                return `
+                    <div>
+                        <label class="block text-sm font-medium mb-2">姓名 *</label>
+                        <input type="text" name="name" value="${data.name || ''}" required
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">职位</label>
+                        <input type="text" name="title" value="${data.title || ''}"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">排序</label>
+                        <input type="number" name="sort_order" value="${data.sort_order || 0}"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    ${imageField}
+                    <div>
+                        <label class="block text-sm font-medium mb-2">简介</label>
+                        <textarea name="description" rows="4"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">${data.description || ''}</textarea>
+                    </div>
+                `;
+            } else if (type === 'process') {
+                return `
+                    <div>
+                        <label class="block text-sm font-medium mb-2">步骤序号 *</label>
+                        <input type="number" name="step" value="${data.step || 1}" required
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">标题 *</label>
+                        <input type="text" name="title" value="${data.title || ''}" required
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">副标题</label>
+                        <input type="text" name="subtitle" value="${data.subtitle || ''}"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">
+                    </div>
+                    ${imageField}
+                    <div>
+                        <label class="block text-sm font-medium mb-2">描述</label>
+                        <textarea name="description" rows="5"
+                            class="w-full px-4 py-2 bg-gray-700 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none">${data.description || ''}</textarea>
+                    </div>
+                `;
+            }
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('form-modal').classList.add('hidden');
+            document.getElementById('form-modal').classList.remove('flex');
+        }
+
+        // 提交表单
+        document.getElementById('item-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            const endpoints = { 
+                product: '/api/products', 
+                news: '/api/news', 
+                event: '/api/events',
+                portfolio: '/api/portfolio',
+                team: '/api/team',
+                process: '/api/process'
+            };
+            
+            const method = currentEditId ? 'PUT' : 'POST';
+            const url = currentEditId ? `${endpoints[currentEditType]}/${currentEditId}` : endpoints[currentEditType];
+            
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (res.ok) {
+                    closeModal();
+                    loadAllData();
+                } else {
+                    alert('操作失败，请重试');
+                }
+            } catch (error) {
+                alert('操作失败，请重试');
+            }
+        });
+
+        // 删除项目
+        async function deleteItem(type, id) {
+            if (!confirm('确定要删除吗？')) return;
+            
+            const endpoints = { 
+                product: '/api/products', 
+                news: '/api/news', 
+                event: '/api/events',
+                portfolio: '/api/portfolio',
+                team: '/api/team',
+                process: '/api/process'
+            };
+            
+            try {
+                const res = await fetch(`${endpoints[type]}/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (res.ok) {
+                    loadAllData();
+                } else {
+                    alert('删除失败，请重试');
+                }
+            } catch (error) {
+                alert('删除失败，请重试');
+            }
+        }
+
+        // 处理图片选择
+        function handleImageSelect(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            currentImageInput = type;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                openCropModal(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 打开裁剪模态框
+        function openCropModal(imageSrc) {
+            const modal = document.getElementById('crop-modal');
+            const image = document.getElementById('crop-image');
+            
+            image.src = imageSrc;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // 等待图片加载完成后初始化cropper
+            image.onload = () => {
+                if (cropper) cropper.destroy();
+                cropper = new Cropper(image, {
+                    aspectRatio: currentAspectRatio,
+                    viewMode: 1,
+                    dragMode: 'move',
+                    autoCropArea: 1,
+                    restore: false,
+                    guides: true,
+                    center: true,
+                    highlight: true,
+                    cropBoxMovable: true,
+                    cropBoxResizable: true,
+                    toggleDragModeOnDblclick: false,
+                });
+            };
+        }
+
+        // 关闭裁剪模态框
+        function closeCropModal() {
+            const modal = document.getElementById('crop-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (cropper) {
+                cropper.destroy();
+                cropper = null;
+            }
+        }
+
+        // 旋转裁剪
+        function rotateCrop(degree) {
+            if (cropper) {
+                cropper.rotate(degree);
+            }
+        }
+
+        // 缩放裁剪
+        function zoomCrop(ratio) {
+            if (cropper) {
+                cropper.zoom(ratio);
+            }
+        }
+
+        // 确认裁剪并上传
+        async function confirmCrop() {
+            if (!cropper) return;
+
+            try {
+                // 获取裁剪后的图片
+                const canvas = cropper.getCroppedCanvas({
+                    maxWidth: 1920,
+                    maxHeight: 1920,
+                    imageSmoothingEnabled: true,
+                    imageSmoothingQuality: 'high',
+                });
+
+                // 转换为Blob
+                canvas.toBlob(async (blob) => {
+                    if (!blob) {
+                        alert('裁剪失败，请重试');
+                        return;
+                    }
+
+                    // 上传到服务器
+                    const formData = new FormData();
+                    formData.append('image', blob, 'cropped-image.jpg');
+
+                    const res = await fetch('/api/upload', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token}` },
+                        body: formData,
+                    });
+
+                    if (res.ok) {
+                        const data = await res.json();
+                        console.log('上传成功，数据:', data);
+                        updateImagePreview(currentImageInput, data.url || data.imageUrl);
+                        closeCropModal();
+                    } else {
+                        const errorText = await res.text();
+                        console.error('上传失败:', errorText);
+                        alert('上传失败，请重试');
+                    }
+                }, 'image/jpeg', 0.9);
+            } catch (error) {
+                console.error('裁剪上传错误:', error);
+                alert('操作失败，请重试');
+            }
+        }
+
+        // 更新图片预览
+        function updateImagePreview(type, imageUrl) {
+            const preview = document.getElementById(`image-preview-${type}`);
+            const placeholder = document.getElementById(`image-placeholder-${type}`);
+            const urlInput = document.getElementById(`image-url-${type}`);
+
+            if (preview && placeholder && urlInput) {
+                // 清除可能存在的旧img标签
+                let img = preview.querySelector('img');
+                if (img) {
+                    img.remove();
+                }
+                
+                // 创建新的img标签
+                img = document.createElement('img');
+                img.alt = '预览';
+                img.className = 'max-h-40 mx-auto rounded mb-2';
+                img.src = imageUrl;
+                
+                // 插入到p标签前面
+                const textNode = preview.querySelector('p');
+                preview.insertBefore(img, textNode);
+                
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                urlInput.value = imageUrl;
+            }
+        }
+    </script>
+</body>
+</html>

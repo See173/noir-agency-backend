@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Serene Heart | 关于</title>
+  <!-- Google Fonts (使用国内镜像加速) -->
+  <link rel="preconnect" href="https://fonts.loli.net"/>
+  <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin/>
+  <link href="https://fonts.loli.net/css2?family=Sora:wght@400;600;700;800&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"/>
+  <!-- Material Symbols -->
+  <link href="https://fonts.loli.net/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#65002f",
+                    "on-secondary": "#2f3131",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#002204",
+                    "tertiary-container": "#27a63a",
+                    "primary-container": "#fe4c8e",
+                    "surface-dim": "#131317",
+                    "surface-variant": "#343438",
+                    "tertiary-fixed-dim": "#66df6b",
+                    "inverse-on-surface": "#303034",
+                    "inverse-primary": "#b90a5b",
+                    "outline-variant": "#594046",
+                    "on-surface": "#e4e1e7",
+                    "primary-fixed-dim": "#ffb1c5",
+                    "secondary-fixed": "#e2e2e2",
+                    "surface-container": "#1f1f23",
+                    "on-tertiary-container": "#003208",
+                    "on-tertiary": "#00390b",
+                    "surface": "#131317",
+                    "surface-bright": "#39393d",
+                    "outline": "#a8898f",
+                    "secondary": "#c6c6c7",
+                    "on-background": "#e4e1e7",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#2a2a2e",
+                    "on-surface-variant": "#e0bec5",
+                    "tertiary": "#66df6b",
+                    "on-primary-fixed": "#3f001a",
+                    "primary-fixed": "#ffd9e1",
+                    "on-primary-container": "#590028",
+                    "tertiary-fixed": "#83fc84",
+                    "inverse-surface": "#e4e1e7",
+                    "primary": "#ffb1c5",
+                    "surface-container-lowest": "#0e0e11",
+                    "surface-tint": "#ffb1c5",
+                    "on-primary-fixed-variant": "#8f0044",
+                    "on-secondary-container": "#b4b5b5",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-tertiary-fixed-variant": "#005313",
+                    "surface-container-highest": "#343438",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "surface-container-low": "#1b1b1f",
+                    "on-error-container": "#ffdad6",
+                    "background": "#131317",
+                    "secondary-container": "#454747",
+                    "on-secondary-fixed-variant": "#454747"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Sora"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Sora"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "label-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .reveal-on-scroll { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-on-scroll.active { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-background text-on-background">
+
+<!-- 导航栏 (与主页面一致) -->
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-surface/5 h-20">
+  <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-full max-w-container-max mx-auto">
+    <a href="index.html" class="font-headline-md text-headline-md font-black tracking-tighter text-on-surface uppercase cursor-pointer active:scale-95 transition-transform duration-200">
+      Serene Heart
+    </a>
+    <div class="hidden md:flex items-center gap-10">
+      <a href="工作室.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">产品</a>
+      <a href="新闻.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">香调</a>
+      <a href="关于.html" class="font-label-md text-label-md text-primary border-b border-primary pb-1 active:scale-95 transition-transform">故事</a>
+      <a href="档案.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">购买</a>
+      <a href="shop.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">商店</a>
+    </div>
+    <div class="flex items-center gap-base">
+      <a href="index.html#admin-login" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-out active:scale-95">管理员登录</a>
+    </div>
+  </div>
+</nav>
+
+<main class="pt-20">
+  <!-- Hero 区域 -->
+  <section class="relative h-[90vh] w-full flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img alt="关于 NOIR" class="w-full h-full object-cover scale-110" src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1600&auto=format&fit=crop"/>
+      <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background"></div>
+    </div>
+    <div class="relative z-10 text-center px-margin-mobile max-w-4xl">
+      <p class="font-label-md text-label-md text-primary tracking-[0.4em] uppercase mb-gutter reveal-on-scroll active">香氛的艺术</p>
+      <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-on-surface mb-8 leading-tight reveal-on-scroll active" style="transition-delay: 200ms;">
+        捕捉瞬间，<br/> 香氛永存。
+      </h1>
+      <div class="w-16 h-px bg-primary mx-auto mb-gutter reveal-on-scroll active" style="transition-delay: 400ms;"></div>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto reveal-on-scroll active" style="transition-delay: 500ms;">
+        Serene Heart 是专注于香氛艺术的品牌，融合传统调香工艺与现代美学，创造独特的香氛体验。
+      </p>
+    </div>
+  </section>
+
+  <!-- 品牌理念 -->
+  <section class="py-40 bg-surface">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-40 items-center">
+      <div class="reveal-on-scroll">
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-gutter">香氛的美学。</h2>
+        <p class="text-on-surface-variant font-body-lg text-body-lg mb-8">
+          我们相信真正的奢华不在于过剩，而在于对香氛本质的不懈追求。在气味与情感之间，我们提取出最纯粹的香氛艺术。
+        </p>
+        <ul class="space-y-4 font-label-md text-label-md">
+          <li class="flex items-center gap-4 text-on-surface">
+            <span class="w-2 h-2 bg-primary rounded-full"></span> 
+            天然原料
+          </li>
+          <li class="flex items-center gap-4 text-on-surface">
+            <span class="w-2 h-2 bg-primary rounded-full"></span> 
+            匠心调配
+          </li>
+          <li class="flex items-center gap-4 text-on-surface">
+            <span class="w-2 h-2 bg-primary rounded-full"></span> 
+            优雅持久
+          </li>
+        </ul>
+      </div>
+      <div class="relative aspect-square reveal-on-scroll" style="transition-delay: 300ms;">
+        <div class="absolute inset-0 border border-white/5 translate-x-4 translate-y-4"></div>
+        <div class="absolute inset-0 bg-surface-container-high overflow-hidden">
+          <img class="w-full h-full object-cover grayscale opacity-40 hover:scale-110 transition-transform duration-1000" src="uploads/lara-buljubasic-M-EgFZMLaG0-unsplash.jpg"/>
+        </div>
+        <div class="absolute -top-10 -right-10 bg-primary-container p-gutter text-on-primary-container font-headline-md text-headline-md italic">
+          创立于 2020
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 时间线 -->
+  <section class="py-40 bg-surface-container-lowest overflow-hidden">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center mb-20 reveal-on-scroll">
+      <h3 class="font-label-md text-label-md text-primary tracking-[0.4em] uppercase mb-gutter">香氛之路</h3>
+      <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg">我们的故事</h2>
+    </div>
+    <div class="relative max-w-4xl mx-auto px-margin-mobile">
+      <div class="space-y-40">
+        <!-- 2020 -->
+        <div class="relative flex flex-col md:flex-row items-center justify-between group reveal-on-scroll">
+          <div class="w-full md:w-[45%] md:text-right">
+            <h4 class="font-headline-md text-headline-md text-on-surface mb-2">创立</h4>
+            <p class="font-body-md text-body-md text-on-surface-variant">在巴黎蒙马特创立，Serene Heart 最初是一个探索香氛艺术的独立实验室。</p>
+          </div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full z-10 hidden md:block ring-4 ring-surface"></div>
+          <div class="w-full md:w-[45%] mt-base md:mt-0 font-display-lg text-on-secondary-fixed-variant/20 group-hover:text-primary/40 transition-colors duration-500">2020</div>
+        </div>
+        <!-- 2022 -->
+        <div class="relative flex flex-col md:flex-row-reverse items-center justify-between group reveal-on-scroll" style="transition-delay: 150ms;">
+          <div class="w-full md:w-[45%] text-left">
+            <h4 class="font-headline-md text-headline-md text-on-surface mb-2">发展</h4>
+            <p class="font-body-md text-body-md text-on-surface-variant">与全球顶尖调香师合作，在格拉斯开设了调香工作室。</p>
+          </div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full z-10 hidden md:block ring-4 ring-surface"></div>
+          <div class="w-full md:w-[45%] text-right mt-base md:mt-0 font-display-lg text-on-secondary-fixed-variant/20 group-hover:text-primary/40 transition-colors duration-500">2022</div>
+        </div>
+        <!-- 2024 -->
+        <div class="relative flex flex-col md:flex-row items-center justify-between group reveal-on-scroll" style="transition-delay: 300ms;">
+          <div class="w-full md:w-[45%] md:text-right">
+            <h4 class="font-headline-md text-headline-md text-on-surface mb-2">香氛实验室</h4>
+            <p class="font-body-md text-body-md text-on-surface-variant">建立了专属香氛研发中心，专注于天然原料与现代调香技术的融合。</p>
+          </div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full z-10 hidden md:block ring-4 ring-surface"></div>
+          <div class="w-full md:w-[45%] mt-base md:mt-0 font-display-lg text-on-secondary-fixed-variant/20 group-hover:text-primary/40 transition-colors duration-500">2024</div>
+        </div>
+        <!-- 2026 -->
+        <div class="relative flex flex-col md:flex-row-reverse items-center justify-between group reveal-on-scroll" style="transition-delay: 450ms;">
+          <div class="w-full md:w-[45%] text-left">
+            <h4 class="font-headline-md text-headline-md text-on-surface mb-2">全球香氛</h4>
+            <p class="font-body-md text-body-md text-on-surface-variant">我们的香氛作品遍布全球，传递优雅与宁静的生活方式。</p>
+          </div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full z-10 hidden md:block ring-4 ring-surface"></div>
+          <div class="w-full md:w-[45%] text-right mt-base md:mt-0 font-display-lg text-on-secondary-fixed-variant/20 group-hover:text-primary/40 transition-colors duration-500">2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA 区域 -->
+  <section class="py-40 bg-surface">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center reveal-on-scroll">
+      <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-8">准备好超越了吗？</h2>
+      <div class="flex flex-col md:flex-row items-center justify-center gap-gutter">
+        <a href="shop.html" class="w-full md:w-auto px-12 py-5 bg-primary text-on-primary font-label-md text-label-md uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all">开始项目</a>
+        <a href="档案.html" class="w-full md:w-auto px-12 py-5 border border-white font-label-md text-label-md uppercase tracking-widest hover:bg-white hover:text-surface active:scale-95 transition-all">查看档案</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 页脚 -->
+<footer class="bg-surface border-t border-outline-variant/10">
+  <div class="flex flex-col md:flex-row justify-between items-center w-full py-16 px-margin-mobile md:px-margin-desktop gap-gutter max-w-container-max mx-auto">
+    <div class="flex flex-col gap-4 text-center md:text-left">
+      <div class="font-headline-md text-headline-md font-bold text-on-surface">Serene Heart</div>
+        <div class="font-body-md text-body-md text-on-secondary-fixed-variant">© 2026 Serene Heart. 超越黑暗.</div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-8">
+      <a href="#" class="font-label-md text-label-md text-on-secondary-fixed-variant hover:text-primary underline underline-offset-4 transition-all duration-300">法律声明</a>
+      <a href="#" class="font-label-md text-label-md text-on-secondary-fixed-variant hover:text-primary underline underline-offset-4 transition-all duration-300">隐私政策</a>
+      <a href="#" class="font-label-md text-label-md text-on-secondary-fixed-variant hover:text-primary underline underline-offset-4 transition-all duration-300">联系我们</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('active');
+    });
+  }, observerOptions);
+  document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
